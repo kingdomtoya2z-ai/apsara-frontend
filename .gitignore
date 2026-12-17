@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# Dependencies
+# ---------------------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.js
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/versions
+
+# ---------------------------------------------------------------------------
+# Build output
+#
+# `next build` writes to .next by default. NEXT_DIST_DIR overrides that, and
+# verification builds here use `.next-check` so they cannot clobber a running
+# dev server's chunks. Both are generated, both are large, and neither belongs
+# in history - 408 files / 199 MB had been committed under .next-check.
+# ---------------------------------------------------------------------------
+.next/
+.next-*/
+out/
+build/
+dist/
+next-env.d.ts
+
+# ---------------------------------------------------------------------------
+# Environment
+#
+# .env holds real values. .env.example is the committed template and must NOT be
+# ignored - it is how somebody else knows which variables exist.
+# ---------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# ---------------------------------------------------------------------------
+# Test / coverage / caches
+# ---------------------------------------------------------------------------
+coverage/
+.nyc_output/
+.eslintcache
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------------
+# Deployment
+# ---------------------------------------------------------------------------
+.vercel
+.netlify
+.wrangler
+
+# ---------------------------------------------------------------------------
+# OS / editor
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.pem
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------------------------------------------------------------------------
+# Local scratch
+#
+# Output captured while probing a running server, e.g. curl responses parked
+# while inspecting HTML.
+# ---------------------------------------------------------------------------
+*.local
+pg.html
