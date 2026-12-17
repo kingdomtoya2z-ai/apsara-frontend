@@ -1,29 +1,27 @@
 /**
  * Centralised backend configuration.
  *
- * The backend host comes from API_BASE_URL (see .env). Server-side code uses
- * that absolute URL directly.
+ * All calls (server and browser) target the deployed backend directly:
+ *   https://apsara-backend-production.up.railway.app
  *
- * In the browser we call same-origin `/api/v1/...` paths and let Next's
- * rewrite (next.config.mjs) forward them to API_BASE_URL. That keeps the
- * browser off hardcoded hosts and avoids CORS entirely. Setting
- * NEXT_PUBLIC_API_BASE_URL explicitly still overrides this for deployments
- * that want direct browser-to-backend calls.
+ * The URL comes from NEXT_PUBLIC_API_BASE_URL / API_BASE_URL in .env, and
+ * falls back to the production backend above so a missing env var can never
+ * silently send requests to an old host. next.config.mjs also exposes the
+ * configured API_BASE_URL as NEXT_PUBLIC_BACKEND_URL for client bundles and
+ * the same-origin rewrite.
  */
 const DEFAULT_BACKEND_URL = "https://apsara-backend-production.up.railway.app";
-const IS_BROWSER = typeof window !== "undefined";
 
-const API_BASE_URL = IS_BROWSER
-  ? (process.env.NEXT_PUBLIC_API_BASE_URL ?? "")
-  : (process.env.API_BASE_URL ?? DEFAULT_BACKEND_URL);
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  process.env.NEXT_PUBLIC_BACKEND_URL ||
+  process.env.API_BASE_URL ||
+  DEFAULT_BACKEND_URL;
 
 export default API_BASE_URL;
 
 /** Host shown in the admin environment readout. */
-export const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL ||
-  process.env.API_BASE_URL ||
-  DEFAULT_BACKEND_URL;
+export const BACKEND_URL = API_BASE_URL;
 
 export const API_ENDPOINTS = {
   // ---------- Auth ----------
