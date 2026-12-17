@@ -6,7 +6,7 @@ import { Loader2, Send, Check, Coins, Save } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { useAuth, authFetch } from "@/context/AuthContext";
 import { API_ENDPOINTS } from "@/lib/apiConfig";
-import API_BASE_URL from "@/lib/apiConfig";
+import { BACKEND_URL } from "@/lib/apiConfig";
 import { CONTACT, SITE_URL, SITE_NAME } from "@/lib/site";
 import { Field, Input, Textarea, Toggle } from "@/components/ui/Form";
 import { buttonClasses } from "@/components/ui/Button";
@@ -137,7 +137,7 @@ export function AdminSettings() {
           <Info label="Canonical origin" value={SITE_URL} />
           <Info
             label="Backend"
-            value={API_BASE_URL.replace(/^https?:\/\//, "")}
+            value={BACKEND_URL.replace(/^https?:\/\//, "")}
           />
           <Info label="Signed in as" value={user?.email || "—"} />
           <Info label="Role" value={user?.role || "—"} />

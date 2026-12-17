@@ -38,7 +38,7 @@ function abs(url) {
   if (url.startsWith("http")) return url;
   const base = (
     process.env.API_BASE_URL ||
-    "https://hiremyescortbackend-production.up.railway.app"
+    "https://apsara-backend-production.up.railway.app"
   ).replace(/\/$/, "");
   return `${base}${url.startsWith("/") ? url : `/${url}`}`;
 }

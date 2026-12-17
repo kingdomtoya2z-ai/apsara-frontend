@@ -28,6 +28,14 @@ const nextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
 
+  // Expose the configured backend host for the admin environment readout only.
+  // Browser API calls still go through the same-origin rewrite below.
+  env: {
+    NEXT_PUBLIC_BACKEND_URL:
+      process.env.API_BASE_URL ||
+      "https://apsara-backend-production.up.railway.app",
+  },
+
   /**
    * Browser calls stay same-origin. Next forwards them to whichever backend
    * API_BASE_URL points at, so local development cannot accidentally hit the
@@ -36,7 +44,7 @@ const nextConfig = {
   async rewrites() {
     const backend = (
       process.env.API_BASE_URL ||
-      "https://hiremyescortbackend-production.up.railway.app"
+      "https://apsara-backend-production.up.railway.app"
     ).replace(/\/$/, "");
 
     return [

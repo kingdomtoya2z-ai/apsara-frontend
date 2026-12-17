@@ -1,24 +1,29 @@
 /**
  * Centralised backend configuration.
  *
- * The base URL resolves to the EXACT same live backend the React/Vite app
- * calls: https://hiremyescortbackend-production.up.railway.app
- * The backend is read-only from this app's perspective - nothing is modified.
+ * The backend host comes from API_BASE_URL (see .env). Server-side code uses
+ * that absolute URL directly.
+ *
+ * In the browser we call same-origin `/api/v1/...` paths and let Next's
+ * rewrite (next.config.mjs) forward them to API_BASE_URL. That keeps the
+ * browser off hardcoded hosts and avoids CORS entirely. Setting
+ * NEXT_PUBLIC_API_BASE_URL explicitly still overrides this for deployments
+ * that want direct browser-to-backend calls.
  */
+const DEFAULT_BACKEND_URL = "https://apsara-backend-production.up.railway.app";
+const IS_BROWSER = typeof window !== "undefined";
 
-/*
- * In the browser we call same-origin `/api/v1/...` paths and let Next's rewrites
- * forward them to the backend. Server-side code keeps using the absolute URL.
- */
-const CLIENT_API_BASE =
-  typeof window !== "undefined" ? process.env.NEXT_PUBLIC_API_BASE_URL : undefined;
-
-const API_BASE_URL =
-  CLIENT_API_BASE ??
-  process.env.API_BASE_URL ??
-  "https://hiremyescortbackend-production.up.railway.app";
+const API_BASE_URL = IS_BROWSER
+  ? (process.env.NEXT_PUBLIC_API_BASE_URL ?? "")
+  : (process.env.API_BASE_URL ?? DEFAULT_BACKEND_URL);
 
 export default API_BASE_URL;
+
+/** Host shown in the admin environment readout. */
+export const BACKEND_URL =
+  process.env.NEXT_PUBLIC_BACKEND_URL ||
+  process.env.API_BASE_URL ||
+  DEFAULT_BACKEND_URL;
 
 export const API_ENDPOINTS = {
   // ---------- Auth ----------

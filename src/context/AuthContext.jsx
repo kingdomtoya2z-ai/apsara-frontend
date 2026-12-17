@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
-import { API_BASE_URL, API_ENDPOINTS } from "@/lib/apiConfig";
+import { API_ENDPOINTS } from "@/lib/apiConfig";
 import { STORAGE_KEYS } from "@/lib/site";
 
 /**
